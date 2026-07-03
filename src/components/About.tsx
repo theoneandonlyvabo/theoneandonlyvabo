@@ -17,7 +17,7 @@ export default function About() {
                 color: 'var(--text)',
                 marginBottom: 'var(--space-xl)',
             }}>
-                Who is Airel Adrivano, Really?
+                who is airel adrivano, really?
             </h2>
 
             <p style={{

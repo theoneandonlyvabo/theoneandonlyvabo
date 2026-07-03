@@ -30,7 +30,7 @@ export const aboutText = 'Vano is driven by a quiet obsession with understanding
 
 export const projects = [
     {
-        title: 'Klay POS',
+        title: 'klay pos',
         slug: 'klaypos',
         description: 'Klay helps Indonesian SMEs replace spreadsheets and fragmented tools with an AI-powered platform. It unifies transactions, operational reporting, and predictive sales forecasting into a single source of truth, powered by Go, Echo, PostgreSQL, Redis, and a Python-based data pipeline built for speed and scalability.',
         role: 'Product Manager & Full-Stack',
@@ -38,7 +38,7 @@ export const projects = [
         imageCount: 1,
     },
     {
-        title: 'ETERNAFALL',
+        title: 'eternafall',
         slug: 'eternafall',
         description: 'ETERNAFALL is a top-down turn-based RPG built entirely in pure Java, without relying on any game engine or framework. Developed as an engine-first project, it features custom rendering, real-time action systems, and behavior-driven game logic, while exploring the technical foundations behind modern game development.',
         role: 'Solo Indie Game Developer',
@@ -47,7 +47,7 @@ export const projects = [
         video: '/images/projects/eternafall/demo.mov',
     },
     {
-        title: 'Learn-It',
+        title: 'learn-it',
         slug: 'learnit',
         description: 'Learn-It helps students replace scattered notes and passive studying with a modern AI-powered learning platform. It combines flashcards, timed study sessions, and competitive leaderboards into a personalized, habit-forming learning experience, powered by Kotlin, Jetpack Compose, MVVM, Room, and Firebase Firestore.',
         role: 'Lead Backend',
@@ -55,7 +55,7 @@ export const projects = [
         imageCount: 0,
     },
     {
-        title: 'Printdock',
+        title: 'printdock',
         slug: 'printdock',
         description: 'PrintDock streamlines inventory management for international book distributors with a desktop application built in Java. It centralizes inventory tracking, stock movements, category management, and reporting into a structured system, leveraging Object-Oriented Programming principles for maintainability and scalability.',
         role: 'Lead Backend',
@@ -67,13 +67,13 @@ export const projects = [
 export const skillsTagline = 'End-to-end builder with a thing for systems, business logic, and solving messy problems. Loves turning ideas into products that actually work, scale, and make sense.'
 
 export const primarySkillRows = [
-    ['/images/icons/react.png', '/images/icons/nodejs.png', '/images/icons/golang.png', '/images/icons/java.png', '/images/stack/kotlin.png'],
-    ['/images/icons/python.png', '/images/icons/mysql.png', '/images/icons/postgresql.png', '/images/icons/docker.png', '/images/icons/claude.png'],
+    ['/src/assets/stack/react.png', '/src/assets/stack/nodejs.png', '/src/assets/stack/golang.png', '/src/assets/stack/java.png', '/src/assets/stack/kotlin.png'],
+    ['/src/assets/stack/python.png', '/src/assets/stack/mysql.png', '/src/assets/stack/postgresql.png', '/src/assets/stack/docker.png', '/src/assets/stack/claude.png'],
 ]
 
-export const operateIcons = ['/images/icons/git.png', '/images/icons/github.png']
+export const operateIcons = ['/src/assets/stack/git.png', '/src/assets/stack/github.png']
 
-export const relatedSkillIcons = ['/images/icons/figma.png', '/images/icons/powerbi.png', '/images/icons/looker.png']
+export const relatedSkillIcons = ['/src/assets/stack/figma.png', '/src/assets/stack/powerbi.png', '/src/assets/stack/looker.png']
 
 export const operatingSystemText = 'I approach problems by understanding them before solving them. I naturally think in systems, focusing on structure, logic, and flow before surface-level details. Rather than relying on assumptions, I learn through building, rapid iteration, and first-principles thinking, breaking complex ideas down until they make sense from the inside out. Decisions are often made through elimination, removing what doesn\'t fit until the right direction becomes clear, then refining relentlessly until the solution feels coherent, scalable, and true to the problem it was meant to solve.'
 
