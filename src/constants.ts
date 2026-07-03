@@ -1,7 +1,7 @@
 // src/constants.ts
 
 export const heroName = 'aireladrivano'
-export const heroProfile = '/images/profile.png'
+export const heroProfile = '/src/assets/profile.png'
 
 export const heroWords = [
     'Edgerunner',
@@ -43,8 +43,7 @@ export const projects = [
         description: 'ETERNAFALL is a top-down turn-based RPG built entirely in pure Java, without relying on any game engine or framework. Developed as an engine-first project, it features custom rendering, real-time action systems, and behavior-driven game logic, while exploring the technical foundations behind modern game development.',
         role: 'Solo Indie Game Developer',
         stack: ['Java', 'Swing', 'SQLite'],
-        imageCount: 0,
-        video: '/images/projects/eternafall/demo.mov',
+        imageCount: 1,
     },
     {
         title: 'learn-it',
