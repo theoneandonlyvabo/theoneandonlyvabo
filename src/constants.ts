@@ -67,13 +67,13 @@ export const projects = [
 export const skillsTagline = 'End-to-end builder with a thing for systems, business logic, and solving messy problems. Loves turning ideas into products that actually work, scale, and make sense.'
 
 export const primarySkillRows = [
-    ['/src/assets/stack/react.png', '/src/assets/stack/nodejs.png', '/src/assets/stack/golang.png', '/src/assets/stack/java.png', '/src/assets/stack/kotlin.png'],
-    ['/src/assets/stack/python.png', '/src/assets/stack/mysql.png', '/src/assets/stack/postgresql.png', '/src/assets/stack/docker.png', '/src/assets/stack/claude.png'],
+    ['/src/assets/stack/react.png', '/src/assets/stack/typescript.png', '/src/assets/stack/golang.png', '/src/assets/stack/springboot.png',  '/src/assets/stack/kotlin.png'],
+    ['/src/assets/stack/python.png', '/src/assets/stack/mysql.png', '/src/assets/stack/postgresql.png', '/src/assets/stack/docker.png', '/src/assets/stack/clawd.png'],
 ]
 
 export const operateIcons = ['/src/assets/stack/git.png', '/src/assets/stack/github.png']
 
-export const relatedSkillIcons = ['/src/assets/stack/figma.png', '/src/assets/stack/powerbi.png', '/src/assets/stack/looker.png']
+export const relatedSkillIcons = ['/src/assets/stack/figma.png', '/src/assets/stack/powerbi.png', '/src/assets/stack/jupyter.png']
 
 export const operatingSystemText = 'I approach problems by understanding them before solving them. I naturally think in systems, focusing on structure, logic, and flow before surface-level details. Rather than relying on assumptions, I learn through building, rapid iteration, and first-principles thinking, breaking complex ideas down until they make sense from the inside out. Decisions are often made through elimination, removing what doesn\'t fit until the right direction becomes clear, then refining relentlessly until the solution feels coherent, scalable, and true to the problem it was meant to solve.'
 

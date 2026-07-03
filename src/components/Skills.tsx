@@ -21,7 +21,7 @@ export default function Skills() {
       display: 'flex',
       flexDirection: 'column',
       alignItems: 'center',
-      gap: 'var(--space-lg)',
+      gap: 'var(--space-xl)',
     }}>
 
       <h2 style={{
