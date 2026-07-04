@@ -5,8 +5,8 @@ const firstLetter = aboutText.charAt(0)
 const restOfText = aboutText.slice(1)
 
 const AVATARS = [
-    { src: '/src/assets/stack/chatgpt.png', tooltip: 'ChatGPT' },
-    { src: '/src/assets/stack/claude.png', tooltip: 'Claude' },
+    { src: '/public/assets/stack/chatgpt.png', tooltip: 'ChatGPT' },
+    { src: '/public/assets/stack/claude.png', tooltip: 'Claude' },
 ]
 
 function AvatarStack() {

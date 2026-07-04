@@ -1,7 +1,7 @@
 // src/constants.ts
 
 export const heroName = 'aireladrivano'
-export const heroProfile = '/src/assets/profile.png'
+export const heroProfile = '/public/assets/profile.png'
 
 export const heroWords = [
     'Edgerunner',
@@ -92,13 +92,13 @@ export const projects = [
 export const skillsTagline = 'End-to-end builder with a thing for systems, business logic, and solving messy problems. Loves turning ideas into products that actually work, scale, and make sense.'
 
 export const primarySkillRows = [
-    ['/src/assets/stack/react.png', '/src/assets/stack/typescript.png', '/src/assets/stack/golang.png', '/src/assets/stack/springboot.png',  '/src/assets/stack/kotlin.png'],
-    ['/src/assets/stack/python.png', '/src/assets/stack/mysql.png', '/src/assets/stack/postgresql.png', '/src/assets/stack/docker.png', '/src/assets/stack/clawd.png'],
+    ['/public/assets/stack/react.png', '/public/assets/stack/typescript.png', '/public/assets/stack/golang.png', '/public/assets/stack/springboot.png',  '/public/assets/stack/kotlin.png'],
+    ['/public/assets/stack/python.png', '/public/assets/stack/mysql.png', '/public/assets/stack/postgresql.png', '/public/assets/stack/docker.png', '/public/assets/stack/clawd.png'],
 ]
 
-export const operateIcons = ['/src/assets/stack/git.png', '/src/assets/stack/github.png']
+export const operateIcons = ['/public/assets/stack/git.png', '/public/assets/stack/github.png']
 
-export const relatedSkillIcons = ['/src/assets/stack/figma.png', '/src/assets/stack/powerbi.png', '/src/assets/stack/jupyter.png']
+export const relatedSkillIcons = ['/public/assets/stack/figma.png', '/public/assets/stack/powerbi.png', '/public/assets/stack/jupyter.png']
 
 export const operatingSystemText = 'I approach problems by understanding them before solving them. I naturally think in systems, focusing on structure, logic, and flow before surface-level details. Rather than relying on assumptions, I learn through building, rapid iteration, and first-principles thinking, breaking complex ideas down until they make sense from the inside out. Decisions are often made through elimination, removing what doesn\'t fit until the right direction becomes clear, then refining relentlessly until the solution feels coherent, scalable, and true to the problem it was meant to solve.'
 
