@@ -456,7 +456,7 @@ export default function Projects() {
             ref={(el) => { measureRefs.current[i] = el }}
             style={styles.pillMeasure}
           >
-            {project.title}
+            {i + 1}
           </span>
         ))}
       </div>
@@ -491,7 +491,7 @@ export default function Projects() {
                   transitionTimingFunction: 'ease',
                 }}
               >
-                {project.title}
+                {i + 1}
               </button>
             )
           })}
