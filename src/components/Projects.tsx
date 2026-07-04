@@ -466,31 +466,30 @@ export default function Projects() {
 
         <div style={styles.dots}>
           {projects.map((project, i) => {
-            if (i !== selectedIndex) {
-              return (
-                <button
-                  key={project.slug}
-                  style={styles.dot}
-                  onClick={() => emblaApi?.scrollTo(i)}
-                  aria-label={project.title}
-                />
-              )
-            }
-            const targetWidth = pillWidths[i] || null
-            const widthMs = targetWidth
-              ? Math.round((targetWidth - DOT_SIZE) / PILL_GROW_RATE)
+            const isActive = i === selectedIndex
+            const measuredWidth = pillWidths[i] || null
+            const targetWidth = isActive ? measuredWidth : DOT_SIZE
+            const widthMs = measuredWidth
+              ? Math.round((measuredWidth - DOT_SIZE) / PILL_GROW_RATE)
               : PILL_HEIGHT_MS
+
             return (
               <button
                 key={project.slug}
+                aria-label={project.title}
+                onClick={() => emblaApi?.scrollTo(i)}
                 style={{
                   ...styles.pill,
                   width: targetWidth ? `${targetWidth}px` : 'auto',
+                  height: isActive ? `${PILL_HEIGHT}px` : `${DOT_SIZE}px`,
+                  padding: isActive ? '0 14px' : 0,
+                  borderRadius: isActive ? '14px' : '50%',
+                  background: isActive ? 'var(--text)' : 'var(--line)',
+                  color: isActive ? 'var(--bg)' : 'transparent',
                   transitionProperty: 'width, padding, height, border-radius, background, color',
                   transitionDuration: `${widthMs}ms, ${widthMs}ms, ${PILL_HEIGHT_MS}ms, ${PILL_HEIGHT_MS}ms, ${PILL_HEIGHT_MS}ms, ${PILL_HEIGHT_MS}ms`,
                   transitionTimingFunction: 'ease',
                 }}
-                onClick={() => emblaApi?.scrollTo(i)}
               >
                 {project.title}
               </button>
