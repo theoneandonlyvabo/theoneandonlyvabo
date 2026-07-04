@@ -1,4 +1,68 @@
+import { useState } from 'react'
 import { aboutText } from '../constants'
+
+const firstLetter = aboutText.charAt(0)
+const restOfText = aboutText.slice(1)
+
+const AVATARS = [
+    { src: '/src/assets/stack/chatgpt.png', tooltip: 'ChatGPT' },
+    { src: '/src/assets/stack/claude.png', tooltip: 'Claude' },
+]
+
+function AvatarStack() {
+    const [hovered, setHovered] = useState<number | null>(null)
+    const spread = hovered !== null
+
+    return (
+        <div
+            style={{ display: 'flex', alignItems: 'center', marginRight: '10px' }}
+            onMouseLeave={() => setHovered(null)}
+        >
+            {AVATARS.map((a, i) => {
+                const isHovered = hovered === i
+                return (
+                    <div
+                        key={i}
+                        onMouseEnter={() => setHovered(i)}
+                        style={{
+                            position: 'relative',
+                            marginLeft: i === 0 ? 0 : spread ? '4px' : '-7px',
+                            transform: isHovered ? 'translateY(-4px) scale(1.12)' : 'none',
+                            zIndex: isHovered ? 10 : AVATARS.length - i,
+                            transition:
+                                'margin 0.3s cubic-bezier(0.4,0,0.2,1), transform 0.3s cubic-bezier(0.34,1.56,0.64,1)',
+                            cursor: 'pointer',
+                        }}
+                    >
+                        <img
+                            src={a.src}
+                            alt={a.tooltip}
+                            style={{ width: '25px', height: '25px', borderRadius: '50%', display: 'block' }}
+                        />
+                        <span style={{
+                            position: 'absolute',
+                            bottom: 'calc(100% + 6px)',
+                            left: '50%',
+                            transform: `translateX(-50%) translateY(${isHovered ? '0' : '4px'})`,
+                            padding: '3px 7px',
+                            borderRadius: '6px',
+                            background: 'var(--text)',
+                            color: 'var(--bg)',
+                            fontSize: '11px',
+                            fontFamily: 'var(--font-body)',
+                            whiteSpace: 'nowrap',
+                            opacity: isHovered ? 1 : 0,
+                            pointerEvents: 'none',
+                            transition: 'opacity 0.2s ease, transform 0.2s ease',
+                        }}>
+                            {a.tooltip}
+                        </span>
+                    </div>
+                )
+            })}
+        </div>
+    )
+}
 
 export default function About() {
     return (
@@ -29,9 +93,19 @@ export default function About() {
                 maxWidth: '620px',
                 marginBottom: 'var(--space-xl)',
             }}>
-                {aboutText}
+                <span style={{
+                    fontFamily: 'var(--font-body)',
+                    fontWeight: 700,
+                    fontSize: '4.6em',
+                    lineHeight: '0.78',
+                    float: 'left',
+                    paddingRight: '10px',
+                }}>
+                    {firstLetter}
+                </span>
+                {restOfText}
             </p>
-            
+
             <div style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -44,8 +118,9 @@ export default function About() {
                 }}>
                     Biography written fully by
                 </p>
-                    <img src="/src/assets/stack/chatgpt.png" alt="ChatGPT" style={{ width: '25px', height: '25px', borderRadius: '50%', marginRight: '5px' }} />
-                    <img src="/src/assets/stack/claude.png" alt="Claude" style={{ width: '25px', height: '25px', borderRadius: '50%', marginRight: '10px' }} />
+
+                <AvatarStack />
+
                 <p style={{
                     fontFamily: 'var(--font-body)',
                     fontSize: 'var(--text-sm)',
