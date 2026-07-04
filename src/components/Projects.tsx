@@ -480,6 +480,9 @@ export default function Projects() {
                 onClick={() => emblaApi?.scrollTo(i)}
                 style={{
                   ...styles.pill,
+                  overflow: 'hidden',
+                  minWidth: 0,
+                  flexShrink: 0,
                   width: targetWidth ? `${targetWidth}px` : 'auto',
                   height: isActive ? `${PILL_HEIGHT}px` : `${DOT_SIZE}px`,
                   padding: isActive ? '0 14px' : 0,
