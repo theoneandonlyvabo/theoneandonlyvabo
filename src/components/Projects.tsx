@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
 import type { EmblaCarouselType, EmblaEventType } from 'embla-carousel'
-import { projects, projectsHeading, projectsTagline } from '../constants'
+import { projects } from '../constants'
 
 type Project = typeof projects[0]
 
