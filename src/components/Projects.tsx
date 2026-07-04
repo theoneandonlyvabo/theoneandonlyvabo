@@ -24,7 +24,7 @@ const clamp = (value: number, min = 0, max = 1): number =>
   Math.min(Math.max(value, min), max)
 
 function cover(project: Project): { type: 'image' | 'none'; src: string } {
-  if (project.imageCount > 0) return { type: 'image', src: `/public/assets/projects/${project.slug}/1.png` }
+  if (project.imageCount > 0) return { type: 'image', src: `/assets/projects/${project.slug}/1.png` }
   return { type: 'none', src: '' }
 }
 
@@ -252,7 +252,7 @@ function StackRow({ role, stack }: { role: string; stack: string[] }) {
             }}
           >
             <img
-              src={`/public/assets/stack/${tech.toLowerCase()}.png`}
+              src={`/assets/stack/${tech.toLowerCase()}.png`}
               alt={tech}
               style={{
                 height: '22px',
@@ -317,7 +317,7 @@ function Card({ project }: { project: Project }) {
               style={{ display: 'flex', cursor: 'pointer' }}
             >
               <img
-                src="/public/assets/stack/github.png"
+                src="/assets/stack/github.png"
                 alt=""
                 style={{
                   ...styles.overlayIconGh,

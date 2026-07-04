@@ -1,7 +1,7 @@
 // src/constants.ts
 
 export const heroName = 'aireladrivano'
-export const heroProfile = '/public/assets/profile.png'
+export const heroProfile = '/assets/profile.png'
 
 export const heroWords = [
     'Edgerunner',
@@ -92,13 +92,13 @@ export const projects = [
 export const skillsTagline = 'End-to-end builder with a thing for systems, business logic, and solving messy problems. Loves turning ideas into products that actually work, scale, and make sense.'
 
 export const primarySkillRows = [
-    ['/public/assets/stack/react.png', '/public/assets/stack/typescript.png', '/public/assets/stack/golang.png', '/public/assets/stack/springboot.png',  '/public/assets/stack/kotlin.png'],
-    ['/public/assets/stack/python.png', '/public/assets/stack/mysql.png', '/public/assets/stack/postgresql.png', '/public/assets/stack/docker.png', '/public/assets/stack/clawd.png'],
+    ['/assets/stack/react.png', '/assets/stack/typescript.png', '/assets/stack/golang.png', '/assets/stack/springboot.png',  '/assets/stack/kotlin.png'],
+    ['/assets/stack/python.png', '/assets/stack/mysql.png', '/assets/stack/postgresql.png', '/assets/stack/docker.png', '/assets/stack/clawd.png'],
 ]
 
-export const operateIcons = ['/public/assets/stack/git.png', '/public/assets/stack/github.png']
+export const operateIcons = ['/assets/stack/git.png', '/assets/stack/github.png']
 
-export const relatedSkillIcons = ['/public/assets/stack/figma.png', '/public/assets/stack/powerbi.png', '/public/assets/stack/jupyter.png']
+export const relatedSkillIcons = ['/assets/stack/figma.png', '/assets/stack/powerbi.png', '/assets/stack/jupyter.png']
 
 export const operatingSystemText = 'I approach problems by understanding them before solving them. I naturally think in systems, focusing on structure, logic, and flow before surface-level details. Rather than relying on assumptions, I learn through building, rapid iteration, and first-principles thinking, breaking complex ideas down until they make sense from the inside out. Decisions are often made through elimination, removing what doesn\'t fit until the right direction becomes clear, then refining relentlessly until the solution feels coherent, scalable, and true to the problem it was meant to solve.'
 
