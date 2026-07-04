@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
-import type { EmblaCarouselType, EmblaEventType } from 'embla-carousel'
+import type { EmblaCarouselType } from 'embla-carousel'
 import { projects } from '../constants'
 
 type Project = typeof projects[0]
@@ -351,6 +351,9 @@ export default function Projects() {
   const [pillWidths, setPillWidths] = useState<number[]>([])
   const measureRefs = useRef<(HTMLSpanElement | null)[]>([])
 
+  const [arrowHover, setArrowHover] = useState<'prev' | 'next' | null>(null)
+
+
   useLayoutEffect(() => {
     setPillWidths(measureRefs.current.map((el) => (el ? Math.ceil(el.getBoundingClientRect().width) : 0)))
   }, [])
@@ -368,19 +371,19 @@ export default function Projects() {
     tweenFactor.current = TWEEN_FACTOR_BASE * api.scrollSnapList().length
   }, [])
 
-  const tweenScale = useCallback((api: EmblaCarouselType, eventName?: EmblaEventType) => {
+  const tweenScale = useCallback((api: EmblaCarouselType) => {
     const engine = api.internalEngine()
     const scrollProgress = api.scrollProgress()
-    const slidesInView = api.slidesInView()
-    const isScrollEvent = eventName === 'scroll'
+    const slideCount = tweenNodes.current.length
+
+    const tweenByIndex = new Array(slideCount).fill(0)
+    const diffByIndex = new Array(slideCount).fill(Infinity)
 
     api.scrollSnapList().forEach((snap, snapIndex) => {
       let diffToTarget = snap - scrollProgress
       const slidesInSnap = engine.slideRegistry[snapIndex]
 
       slidesInSnap.forEach((slideIndex) => {
-        if (isScrollEvent && !slidesInView.includes(slideIndex)) return
-
         if (engine.options.loop) {
           engine.slideLooper.loopPoints.forEach((loopItem) => {
             const target = loopItem.target()
@@ -393,19 +396,60 @@ export default function Projects() {
         }
 
         const tween = 1 - Math.abs(diffToTarget * tweenFactor.current)
-        const scale = clamp(tween)
-        const node = tweenNodes.current[slideIndex]
-        if (!node) return
-        // 0.8x for fully-unfocused neighbors, up to 1.08x for the centered card.
-        node.style.transform = `scale(${0.8 + scale * 0.28})`
-        // Raise the more-focused card above its neighbors so its enlarged
-        // edges overlap them on top, instead of being clipped underneath.
-        node.style.zIndex = String(Math.round(scale * 100))
-        node.style.opacity = String(0.6 + scale * 0.4)
-
-        const mediaNode = tweenMedia.current[slideIndex]
-        if (mediaNode) mediaNode.style.filter = `blur(${(1 - scale) * MEDIA_BLUR_MAX}px)`
+        tweenByIndex[slideIndex] = clamp(tween)
+        diffByIndex[slideIndex] = diffToTarget
       })
+    })
+
+    // Scale falls off steeply next to the focused card, then flattens once
+    // neighbors hit the 0.8x floor. Left alone, that makes the gap between
+    // distant cards read wider than the gap next to the focused one (nothing
+    // is shrinking to fill it). Compensate with a cumulative inward
+    // translateX, walked out from the focused card, so every edge-to-edge
+    // gap ends up the same width regardless of how much a card has shrunk.
+    let focusIndex = 0
+    let minAbsDiff = Infinity
+    diffByIndex.forEach((diff, idx) => {
+      if (Math.abs(diff) < minAbsDiff) {
+        minAbsDiff = Math.abs(diff)
+        focusIndex = idx
+      }
+    })
+
+    const visualScale = (idx: number) => 0.8 + tweenByIndex[idx] * 0.28
+    const cardWidth = tweenNodes.current[focusIndex]?.offsetWidth ?? 0
+    const translateByIndex = new Array(slideCount).fill(0)
+    // Even slide counts have one card exactly opposite the focus that both
+    // walks would reach; leave it uncompensated rather than pick a winner.
+    const half = slideCount % 2 === 0 ? slideCount / 2 - 1 : Math.floor(slideCount / 2)
+
+    let cum = 0
+    for (let step = 1; step <= half; step++) {
+      const idx = (focusIndex + step) % slideCount
+      const prevIdx = (focusIndex + step - 1) % slideCount
+      cum += cardWidth * ((visualScale(idx) + visualScale(prevIdx)) / 2 - 1)
+      translateByIndex[idx] = cum
+    }
+
+    cum = 0
+    for (let step = 1; step <= half; step++) {
+      const idx = (focusIndex - step + slideCount) % slideCount
+      const prevIdx = (focusIndex - step + 1 + slideCount) % slideCount
+      cum += cardWidth * ((visualScale(idx) + visualScale(prevIdx)) / 2 - 1)
+      translateByIndex[idx] = -cum
+    }
+
+    tweenNodes.current.forEach((node, slideIndex) => {
+      if (!node) return
+      const t = tweenByIndex[slideIndex]
+      node.style.transform = `translateX(${translateByIndex[slideIndex]}px) scale(${visualScale(slideIndex)})`
+      // Raise the more-focused card above its neighbors so its enlarged
+      // edges overlap them on top, instead of being clipped underneath.
+      node.style.zIndex = String(Math.round(t * 100))
+      node.style.opacity = String(0.6 + t * 0.4)
+
+      const mediaNode = tweenMedia.current[slideIndex]
+      if (mediaNode) mediaNode.style.filter = `blur(${(1 - t) * MEDIA_BLUR_MAX}px)`
     })
   }, [])
 
@@ -462,7 +506,17 @@ export default function Projects() {
       </div>
 
       <div style={styles.nav}>
-        <button style={styles.arrow} onClick={() => emblaApi?.scrollPrev()}>←</button>
+        <button
+          style={{
+            ...styles.arrow,
+            background: arrowHover === 'prev' ? 'var(--text)' : 'var(--bg)',
+            color: arrowHover === 'prev' ? 'var(--bg)' : 'var(--text)',
+            transition: 'background 0.2s ease, color 0.2s ease',
+          }}
+          onMouseEnter={() => setArrowHover('prev')}
+          onMouseLeave={() => setArrowHover(null)}
+          onClick={() => emblaApi?.scrollPrev()}
+        >←</button>
 
         <div style={styles.dots}>
           {projects.map((project, i) => {
@@ -500,7 +554,17 @@ export default function Projects() {
           })}
         </div>
 
-        <button style={styles.arrow} onClick={() => emblaApi?.scrollNext()}>→</button>
+        <button
+          style={{
+            ...styles.arrow,
+            background: arrowHover === 'next' ? 'var(--text)' : 'var(--bg)',
+            color: arrowHover === 'next' ? 'var(--bg)' : 'var(--text)',
+            transition: 'background 0.2s ease, color 0.2s ease',
+          }}
+          onMouseEnter={() => setArrowHover('next')}
+          onMouseLeave={() => setArrowHover(null)}
+          onClick={() => emblaApi?.scrollNext()}
+        >→</button>
       </div>
     </section>
   )

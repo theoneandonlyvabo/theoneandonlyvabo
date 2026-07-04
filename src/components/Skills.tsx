@@ -1,20 +1,22 @@
 // src/components/Skills.tsx
 
-import { skillsTagline, primarySkillRows, operateIcons, relatedSkillIcons } from '../constants'
+import { primarySkillRows, operateIcons, relatedSkillIcons } from '../constants'
 
 const cardStyle: React.CSSProperties = {
-  width: '96px',
-  height: '96px',
+  width: '110px',
+  height: '110px',
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
-  background: '#FCFCFC',
+  background: 'var(--bg)',
   border: '1px solid var(--line)',
-  borderRadius: '14px',
+  borderRadius: '10px',
 }
 
 export default function Skills() {
+
   return (
+
     <section id="skills" style={{
       borderTop: '1px solid var(--line)',
       padding: 'var(--space-xl) var(--space-md)',
@@ -34,23 +36,13 @@ export default function Skills() {
         things i'm good at
       </h2>
 
-      <p style={{
-        fontFamily: 'var(--font-body)',
-        fontSize: 'var(--text-md)',
-        color: 'var(--text)',
-        lineHeight: '1.8',
-        textAlign: 'center',
-        maxWidth: '620px',
-      }}>
-        {skillsTagline}
-      </p>
-
       <div style={{
         display: 'flex',
         flexDirection: 'column',
         gap: 'var(--space-md)',
         alignItems: 'center',
       }}>
+        
         {primarySkillRows.map((row, ri) => (
           <div key={ri} style={{
             display: 'flex',
@@ -61,17 +53,18 @@ export default function Skills() {
           }}>
             {row.map(src => (
               <div key={src} style={cardStyle}>
-                <img src={src} alt="" style={{ height: '48px', width: 'auto' }} />
+                <img src={src} alt="" style={{ height: '52px', width: 'auto' }} />
               </div>
             ))}
           </div>
         ))}
+        
       </div>
 
       <div style={{
         display: 'flex',
         alignItems: 'center',
-        gap: '10px',
+        gap: '5px',
         flexWrap: 'wrap',
         justifyContent: 'center',
       }}>
@@ -79,11 +72,12 @@ export default function Skills() {
           fontFamily: 'var(--font-body)',
           fontSize: 'var(--text-sm)',
           color: 'var(--text)',
+          marginRight: '5px',
         }}>
           Oh, and ofcourse I can operate
         </span>
         {operateIcons.map(src => (
-          <img key={src} src={src} alt="" style={{ height: '22px', width: 'auto' }} />
+          <img key={src} src={src} alt="" style={{ height: '25px', width: 'auto' }} />
         ))}
       </div>
 
@@ -112,7 +106,7 @@ export default function Skills() {
         }}>
           {relatedSkillIcons.map(src => (
             <div key={src} style={cardStyle}>
-              <img src={src} alt="" style={{ height: '48px', width: 'auto' }} />
+              <img src={src} alt="" style={{ height: '52px', width: 'auto' }} />
             </div>
           ))}
         </div>
