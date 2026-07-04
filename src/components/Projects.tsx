@@ -1,6 +1,6 @@
 // src/components/Projects.tsx
 
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
 import type { EmblaCarouselType, EmblaEventType } from 'embla-carousel'
 import { projects, projectsHeading, projectsTagline } from '../constants'
@@ -8,8 +8,17 @@ import { projects, projectsHeading, projectsTagline } from '../constants'
 type Project = typeof projects[0]
 
 const TWEEN_FACTOR_BASE = 0.7
+const MEDIA_BLUR_MAX = 0
 const SLIDE_SPACING = 'var(--space-md)'
 const CARD_WIDTH = 'min(460px, 88vw)'
+
+const DOT_SIZE = 8
+const PILL_HEIGHT = 28
+// Shared px/ms rate so the pill's width and height grow at the same visual
+// speed instead of both using one duration for two very different distances
+// (height only travels 20px; width travels however far the title needs).
+const PILL_GROW_RATE = 0.25
+const PILL_HEIGHT_MS = Math.round((PILL_HEIGHT - DOT_SIZE) / PILL_GROW_RATE)
 
 const clamp = (value: number, min = 0, max = 1): number =>
   Math.min(Math.max(value, min), max)
@@ -28,29 +37,16 @@ const styles = {
     flexDirection: 'column',
     alignItems: 'center',
   },
-  header: {
-    textAlign: 'center',
-    maxWidth: '620px',
-    padding: '0 var(--space-md)',
-    marginBottom: 'var(--space-xl)',
-  },
-  heading: {
-    fontFamily: 'var(--font-main)',
-    fontSize: 'var(--text-lg)',
-    fontWeight: 700,
-    letterSpacing: '-0.05em',
-    color: 'var(--text)',
-    marginBottom: 'var(--space-md)',
-  },
-  subtitle: {
-    fontFamily: 'var(--font-body)',
-    fontSize: 'var(--text-md)',
-    color: 'var(--text)',
-    lineHeight: 1.8,
-  },
+  // overflow-x: hidden here forces overflow-y to compute as "auto" (a real
+  // scroll container), not "visible" - there's no CSS combo that clips one
+  // axis while truly leaving the other unclipped. So instead the box is
+  // padded tall enough that the scaled-up center card (max 1.08x) never
+  // exceeds it in the first place; overflow:hidden then never needs to clip.
   viewport: {
     width: '100%',
     overflow: 'hidden',
+    paddingTop: 'var(--space-lg)',
+    paddingBottom: 'var(--space-lg)',
   },
   container: {
     display: 'flex',
@@ -62,17 +58,26 @@ const styles = {
     paddingLeft: SLIDE_SPACING,
     width: `calc(${CARD_WIDTH} + ${SLIDE_SPACING})`,
   },
-  // The tween target: the WHOLE card (frame + image + overlay) scales as one
+  // The tween target: the WHOLE card (image + text block) scales as one
   // unit, so unfocused cards actually look smaller against the section
   // background instead of a static gray box with shrinking content inside.
   card: {
     position: 'relative',
     width: '100%',
-    aspectRatio: '4 / 3',
-    borderRadius: '16px',
+    display: 'flex',
+    flexDirection: 'column',
+    borderRadius: '10px',
     overflow: 'hidden',
-    background: 'var(--dim)',
+    background: 'var(--bg)',
+    border: '1px solid var(--dim)',
     transformOrigin: 'center',
+  },
+  imageWrap: {
+    width: '100%',
+    aspectRatio: '16 / 10',
+    background: 'var(--dim)',
+    position: 'relative',
+    overflow: 'hidden',
   },
   media: {
     width: '100%',
@@ -81,40 +86,23 @@ const styles = {
     display: 'block',
     pointerEvents: 'none',
   },
-  dim: {
-    position: 'absolute',
-    inset: 0,
-    background: '#000',
-    pointerEvents: 'none',
-  },
-  scrim: {
-    position: 'absolute',
-    inset: 0,
-    background: 'linear-gradient(to top, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.12) 55%, transparent 100%)',
-    pointerEvents: 'none',
-  },
-  overlay: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
-    padding: 'var(--space-sm)',
+  content: {
+    padding: 'var(--space-lg)',
     display: 'flex',
     flexDirection: 'column',
-    gap: '10px',
-    transition: 'opacity 0.35s ease',
   },
   cardTitle: {
     fontFamily: 'var(--font-main)',
     fontSize: 'var(--text-lg)',
     fontWeight: 700,
     letterSpacing: '-0.05em',
-    color: '#fff',
+    color: 'var(--text)',
   },
   cardDesc: {
+    marginTop: 'var(--space-lg)',
     fontFamily: 'var(--font-body)',
-    fontSize: 'var(--text-md)',
-    color: 'rgba(255,255,255,0.82)',
+    fontSize: 'var(--text-sm)',
+    color: 'var(--text)',
     lineHeight: 1.6,
     display: '-webkit-box',
     WebkitLineClamp: 3,
@@ -124,14 +112,14 @@ const styles = {
   tagRow: {
     display: 'flex',
     alignItems: 'center',
-    gap: '8px',
-    marginTop: '4px',
+    gap: '5px',
+    marginTop: 'var(--space-lg)',
     flexWrap: 'wrap',
   },
   role: {
     fontFamily: 'var(--font-body)',
     fontSize: 'var(--text-sm)',
-    color: 'rgba(255,255,255,0.9)',
+    color: 'var(--text)',
     marginRight: '4px',
   },
   nav: {
@@ -139,16 +127,15 @@ const styles = {
     alignItems: 'center',
     justifyContent: 'center',
     gap: 'var(--space-md)',
-    marginTop: 'var(--space-xl)',
+    marginTop: 'var(--space-lg)',
     width: '100%',
     maxWidth: '620px',
-    padding: '0 var(--space-md)',
   },
   arrow: {
     flex: '0 0 auto',
     width: '42px',
     height: '42px',
-    borderRadius: '50%',
+    borderRadius: '10px',
     border: '1px solid var(--line)',
     background: 'var(--bg)',
     color: 'var(--text)',
@@ -188,34 +175,163 @@ const styles = {
     display: 'flex',
     alignItems: 'center',
     whiteSpace: 'nowrap',
-    transition: 'all 0.35s ease',
     textTransform: 'capitalize',
+  },
+  // Off-screen clone used only to measure each pill's natural width ahead of
+  // time, so the real pill can animate width as an explicit px value instead
+  // of "auto" (which doesn't interpolate at the same rate as height does).
+  pillMeasure: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    visibility: 'hidden',
+    pointerEvents: 'none',
+    padding: '0 14px',
+    fontFamily: 'var(--font-body)',
+    fontSize: 'var(--text-sm)',
+    whiteSpace: 'nowrap',
+    textTransform: 'capitalize',
+  },
+  tooltip: {
+    position: 'absolute',
+    bottom: 'calc(100% + 8px)',
+    left: '50%',
+    background: 'var(--text)',
+    color: 'var(--bg)',
+    fontFamily: 'var(--font-body)',
+    fontSize: 'var(--text-sm)',
+    padding: '2px 8px',
+    borderRadius: '6px',
+    whiteSpace: 'nowrap',
+    pointerEvents: 'none',
+    transition: 'opacity 0.2s ease, transform 0.2s ease',
+  },
+  imageOverlay: {
+    position: 'absolute',
+    inset: 0,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    background: 'rgba(0,0,0,0.55)',
+    transition: 'opacity 0.3s ease',
+  },
+  overlayIconGh: {
+    height: '40px',
+    width: 'auto',
+    display: 'block',
+    filter: 'invert(1)',
+    transition: 'transform 0.3s cubic-bezier(0.34,1.56,0.64,1)',
   },
 } as const
 
-function Card({ project, isSelected }: { project: Project; isSelected: boolean }) {
-  const c = cover(project)
+const LockIcon = () => (
+  <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff"
+    strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="3" y="11" width="18" height="11" rx="2" />
+    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+  </svg>
+)
+
+function StackRow({ role, stack }: { role: string; stack: string[] }) {
+  const [hovered, setHovered] = useState<number | null>(null)
   return (
-    <div style={styles.card} data-tween="scale">
-      {c.type === 'image' && (
-        <img src={c.src} alt={project.title} style={styles.media} />
-      )}
-      <div style={styles.dim} data-dim />
-      <div style={{ ...styles.scrim, opacity: isSelected ? 1 : 0 }} />
-      <div style={{ ...styles.overlay, opacity: isSelected ? 1 : 0 }}>
-        <h3 style={styles.cardTitle}>{project.title}</h3>
-        <p style={styles.cardDesc}>{project.description}</p>
-        <div style={styles.tagRow}>
-          <span style={styles.role}>{project.role}</span>
-          {project.stack.map((tech, i) => (
+    <div style={styles.tagRow} onMouseLeave={() => setHovered(null)}>
+      <span style={styles.role}>{role}</span>
+      {stack.map((tech, i) => {
+        const isHovered = hovered === i
+        return (
+          <div
+            key={i}
+            onMouseEnter={() => setHovered(i)}
+            style={{
+              position: 'relative',
+              transform: isHovered ? 'translateY(-4px) scale(1.15)' : 'none',
+              zIndex: isHovered ? 10 : 1,
+              transition: 'transform 0.3s cubic-bezier(0.34,1.56,0.64,1)',
+              cursor: 'pointer',
+            }}
+          >
             <img
-              key={i}
               src={`/src/assets/stack/${tech.toLowerCase()}.png`}
               alt={tech}
-              style={{ height: '22px', width: 'auto' }}
+              style={{
+                height: '22px',
+                width: 'auto',
+                display: 'block',
+                filter: isHovered ? 'grayscale(0)' : 'grayscale(1)',
+                opacity: isHovered ? 1 : 0.6,
+                transition: 'filter 0.3s ease, opacity 0.3s ease',
+              }}
             />
-          ))}
+            <span
+              style={{
+                ...styles.tooltip,
+                transform: `translateX(-50%) translateY(${isHovered ? '0' : '4px'})`,
+                opacity: isHovered ? 1 : 0,
+              }}
+            >
+              {tech}
+            </span>
+          </div>
+        )
+      })}
+    </div>
+  )
+}
+
+function Card({ project }: { project: Project }) {
+  const c = cover(project)
+  const [imgHover, setImgHover] = useState(false)
+  const [ghHover, setGhHover] = useState(false)
+  const isPrivate = project.link === 'private'
+
+  return (
+    <div style={styles.card} data-tween="scale">
+      <div
+        style={styles.imageWrap}
+        onMouseEnter={() => setImgHover(true)}
+        onMouseLeave={() => { setImgHover(false); setGhHover(false) }}
+      >
+        {c.type === 'image' && (
+          <img src={c.src} alt={project.title} style={styles.media} data-tween="media" />
+        )}
+        <div
+          style={{
+            ...styles.imageOverlay,
+            opacity: imgHover ? 1 : 0,
+            pointerEvents: imgHover ? 'auto' : 'none',
+          }}
+        >
+          {isPrivate ? (
+            <span style={{ display: 'flex', cursor: 'default' }}>
+              <LockIcon />
+            </span>
+          ) : (
+            <a
+              href={project.link}
+              target="_blank"
+              rel="noreferrer"
+              aria-label={`${project.title} on GitHub`}
+              onMouseEnter={() => setGhHover(true)}
+              onMouseLeave={() => setGhHover(false)}
+              style={{ display: 'flex', cursor: 'pointer' }}
+            >
+              <img
+                src="/src/assets/stack/github.png"
+                alt=""
+                style={{
+                  ...styles.overlayIconGh,
+                  transform: ghHover ? 'scale(1.15)' : 'scale(1)',
+                }}
+              />
+            </a>
+          )}
         </div>
+      </div>
+      <div style={styles.content}>
+        <h3 style={styles.cardTitle}>{project.title}</h3>
+        <p style={styles.cardDesc}>{project.description}</p>
+        <StackRow role={project.role} stack={project.stack} />
       </div>
     </div>
   )
@@ -231,10 +347,20 @@ export default function Projects() {
   const [selectedIndex, setSelectedIndex] = useState(0)
   const tweenFactor = useRef(0)
   const tweenNodes = useRef<HTMLElement[]>([])
+  const tweenMedia = useRef<HTMLElement[]>([])
+  const [pillWidths, setPillWidths] = useState<number[]>([])
+  const measureRefs = useRef<(HTMLSpanElement | null)[]>([])
+
+  useLayoutEffect(() => {
+    setPillWidths(measureRefs.current.map((el) => (el ? Math.ceil(el.getBoundingClientRect().width) : 0)))
+  }, [])
 
   const setTweenNodes = useCallback((api: EmblaCarouselType) => {
     tweenNodes.current = api.slideNodes().map(
       (slideNode) => slideNode.querySelector('[data-tween="scale"]') as HTMLElement
+    )
+    tweenMedia.current = api.slideNodes().map(
+      (slideNode) => slideNode.querySelector('[data-tween="media"]') as HTMLElement
     )
   }, [])
 
@@ -275,8 +401,10 @@ export default function Projects() {
         // Raise the more-focused card above its neighbors so its enlarged
         // edges overlap them on top, instead of being clipped underneath.
         node.style.zIndex = String(Math.round(scale * 100))
-        const dim = node.querySelector('[data-dim]') as HTMLElement | null
-        if (dim) dim.style.opacity = String(clamp(0.5 - scale * 0.5, 0, 0.5))
+        node.style.opacity = String(0.6 + scale * 0.4)
+
+        const mediaNode = tweenMedia.current[slideIndex]
+        if (mediaNode) mediaNode.style.filter = `blur(${(1 - scale) * MEDIA_BLUR_MAX}px)`
       })
     })
   }, [])
@@ -311,39 +439,63 @@ export default function Projects() {
 
   return (
     <section id="projects" style={styles.section}>
-      <div style={styles.header}>
-        <h2 style={styles.heading}>{projectsHeading}</h2>
-        <p style={styles.subtitle}>{projectsTagline}</p>
-      </div>
-
       <div ref={emblaRef} style={styles.viewport}>
         <div style={styles.container}>
-          {projects.map((project, i) => (
+          {projects.map((project) => (
             <div key={project.slug} style={styles.slide}>
-              <Card project={project} isSelected={i === selectedIndex} />
+              <Card project={project} />
             </div>
           ))}
         </div>
+      </div>
+
+      <div aria-hidden style={{ position: 'relative' }}>
+        {projects.map((project, i) => (
+          <span
+            key={project.slug}
+            ref={(el) => { measureRefs.current[i] = el }}
+            style={styles.pillMeasure}
+          >
+            {project.title}
+          </span>
+        ))}
       </div>
 
       <div style={styles.nav}>
         <button style={styles.arrow} onClick={() => emblaApi?.scrollPrev()}>←</button>
 
         <div style={styles.dots}>
-          {projects.map((project, i) =>
-            i === selectedIndex ? (
-              <button key={project.slug} style={styles.pill} onClick={() => emblaApi?.scrollTo(i)}>
-                {project.title}
-              </button>
-            ) : (
+          {projects.map((project, i) => {
+            if (i !== selectedIndex) {
+              return (
+                <button
+                  key={project.slug}
+                  style={styles.dot}
+                  onClick={() => emblaApi?.scrollTo(i)}
+                  aria-label={project.title}
+                />
+              )
+            }
+            const targetWidth = pillWidths[i] || null
+            const widthMs = targetWidth
+              ? Math.round((targetWidth - DOT_SIZE) / PILL_GROW_RATE)
+              : PILL_HEIGHT_MS
+            return (
               <button
                 key={project.slug}
-                style={styles.dot}
+                style={{
+                  ...styles.pill,
+                  width: targetWidth ? `${targetWidth}px` : 'auto',
+                  transitionProperty: 'width, padding, height, border-radius, background, color',
+                  transitionDuration: `${widthMs}ms, ${widthMs}ms, ${PILL_HEIGHT_MS}ms, ${PILL_HEIGHT_MS}ms, ${PILL_HEIGHT_MS}ms, ${PILL_HEIGHT_MS}ms`,
+                  transitionTimingFunction: 'ease',
+                }}
                 onClick={() => emblaApi?.scrollTo(i)}
-                aria-label={project.title}
-              />
+              >
+                {project.title}
+              </button>
             )
-          )}
+          })}
         </div>
 
         <button style={styles.arrow} onClick={() => emblaApi?.scrollNext()}>→</button>
