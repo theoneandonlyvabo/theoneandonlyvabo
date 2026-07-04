@@ -486,7 +486,7 @@ export default function Projects() {
                   width: targetWidth ? `${targetWidth}px` : 'auto',
                   height: isActive ? `${PILL_HEIGHT}px` : `${DOT_SIZE}px`,
                   padding: isActive ? '0 14px' : 0,
-                  borderRadius: isActive ? '14px' : '50%',
+                  borderRadius: isActive ? '5px' : '50%',
                   background: isActive ? 'var(--text)' : 'var(--line)',
                   color: isActive ? 'var(--bg)' : 'transparent',
                   transitionProperty: 'width, padding, height, border-radius, background, color',
