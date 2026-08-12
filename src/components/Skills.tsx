@@ -13,6 +13,11 @@ const cardStyle: React.CSSProperties = {
   borderRadius: '10px',
 }
 
+const iconName = (src: string) => {
+  const file = src.split('/').pop()!.replace('.png', '')
+  return file.charAt(0).toUpperCase() + file.slice(1)
+}
+
 export default function Skills() {
 
   return (
@@ -53,7 +58,7 @@ export default function Skills() {
           }}>
             {row.map(src => (
               <div key={src} style={cardStyle}>
-                <img src={src} alt="" style={{ height: '52px', width: 'auto' }} />
+                <img src={src} alt={iconName(src)} title={iconName(src)} style={{ height: '52px', width: 'auto' }} />
               </div>
             ))}
           </div>
@@ -77,7 +82,7 @@ export default function Skills() {
           Oh, and ofcourse I can operate
         </span>
         {operateIcons.map(src => (
-          <img key={src} src={src} alt="" style={{ height: '25px', width: 'auto' }} />
+          <img key={src} src={src} alt={iconName(src)} title={iconName(src)} style={{ height: '25px', width: 'auto' }} />
         ))}
       </div>
 
@@ -106,7 +111,7 @@ export default function Skills() {
         }}>
           {relatedSkillIcons.map(src => (
             <div key={src} style={cardStyle}>
-              <img src={src} alt="" style={{ height: '52px', width: 'auto' }} />
+              <img src={src} alt={iconName(src)} title={iconName(src)} style={{ height: '52px', width: 'auto' }} />
             </div>
           ))}
         </div>

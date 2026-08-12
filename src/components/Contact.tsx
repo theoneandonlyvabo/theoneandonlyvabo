@@ -1,6 +1,6 @@
 // src/components/Contact.tsx
 
-import { contactEmail } from '../constants'
+import { contactEmail, socials } from '../constants'
 
 export default function Contact() {
   return (
@@ -41,6 +41,26 @@ export default function Contact() {
       }}>
         I'm always open to discussing new opportunities, collaborations, and ambitious projects. anything.
       </p>
+
+      <div style={{
+        display: 'flex',
+        gap: 'var(--space-lg)',
+        alignItems: 'center',
+        justifyContent: 'center',
+        flexWrap: 'wrap',
+      }}>
+        {socials.map(s => (
+          <a key={s.name} href={s.href} target="_blank" rel="noreferrer" style={{
+            fontFamily: 'var(--font-body)',
+            fontSize: 'var(--text-sm)',
+            color: 'var(--text)',
+            textDecoration: 'underline',
+            textUnderlineOffset: '4px',
+          }}>
+            {s.name}
+          </a>
+        ))}
+      </div>
 
       <a
         href={`mailto:${contactEmail}`}

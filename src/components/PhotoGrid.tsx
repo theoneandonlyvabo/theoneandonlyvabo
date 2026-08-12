@@ -1,5 +1,7 @@
 // src/components/PhotoGrid.tsx
 
+import { photoSlots } from '../constants'
+
 export default function PhotoGrid() {
   return (
     <div style={{
@@ -9,17 +11,28 @@ export default function PhotoGrid() {
         margin: '0 auto',
         paddingBottom: 'var(--space-lg)',
     }}>
-        {Array.from({ length: 5 }).map((_, i) => (
-        <div
-            key={i}
-            style={{
-                flex: 1,
-                aspectRatio: '1/1',
-                background: 'var(--dim)',
-                borderRadius: '10px',
-            }}
-        />
-    ))}
+        {photoSlots.map((src, i) => (
+          src ? (
+            <img key={i} src={src} alt={`Photo ${i + 1}`} style={{
+              flex: 1,
+              aspectRatio: '1/1',
+              objectFit: 'cover',
+              borderRadius: '10px',
+              minWidth: 0,
+            }} />
+          ) : (
+            <div
+              key={i}
+              style={{
+                  flex: 1,
+                  aspectRatio: '1/1',
+                  background: 'var(--dim)',
+                  borderRadius: '10px',
+                  minWidth: 0,
+              }}
+            />
+          )
+        ))}
     </div>
   )
 }

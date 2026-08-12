@@ -100,6 +100,13 @@ export const relatedSkillIcons = ['/assets/stack/figma.png', '/assets/stack/powe
 
 export const contactEmail = 'aireladrivano196@gmail.com'
 
+export const photoSlots = ['', '', '', '', '']
+
+export const socials = [
+    { name: 'LinkedIn', href: 'https://linkedin.com/in/aireladrivano' },
+    { name: 'Instagram', href: 'https://instagram.com/aireladrivano' },
+]
+
 export const footerText = 'In the end, this portfolio was never really about software, products, businesses, or the worlds I\'ve built. They\'re all just different expressions of the same curiosity: understanding how things work and how they can work better. More interested in exploring questions than claiming answers, I keep building, learning, and refining, not for titles or recognition, but for the love for the game itself.'
 
 export const footerHashtag = '#SampaiKetemuDi2030'

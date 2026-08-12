@@ -65,18 +65,18 @@ export default function Hero() {
             {heroWords[index]}
         </p>
 
-        <div style={{
+        <a href="#about" style={{
             fontFamily: 'var(--font-body)',
-            marginTop: '120px',
+            marginTop: 'var(--space-xl)',
             fontSize: 'var(--text-sm)',
             color: 'var(--text)',
             animation: 'breathe 4s infinite',
         }}>
             Scroll Down ↓
-        </div>
+        </a>
 
         <div style={{
-            marginTop: '120px',
+            marginTop: 'var(--space-xl)',
             fontFamily: 'var(--font-body)',
             fontSize: 'var(--text-md)',
             color: 'var(--text)',

@@ -9,6 +9,8 @@ export default function LogoStrip() {
     const isHovered = useRef(false)
 
     useEffect(() => {
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
         const track = trackRef.current
         if (!track) return
 
