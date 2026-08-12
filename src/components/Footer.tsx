@@ -1,6 +1,7 @@
 // src/components/Footer.tsx
 
 import { heroName, footerText, footerHashtag } from '../constants'
+import { Reveal } from './Reveal'
 
 export default function Footer() {
   return (
@@ -8,6 +9,7 @@ export default function Footer() {
       background: 'var(--bg)',
       padding: 'var(--space-lg)',
     }}>
+      <Reveal>
       <div style={{
         background: 'var(--dim)',
         borderRadius: '16px',
@@ -42,12 +44,15 @@ export default function Footer() {
         <span style={{
           fontFamily: 'var(--font-body)',
           fontSize: 'var(--text-sm)',
-          color: 'var(--text)',
+          fontWeight: 600,
+          letterSpacing: '0.12em',
+          color: 'var(--accent)',
         }}>
           {footerHashtag}
         </span>
 
       </div>
+      </Reveal>
     </footer>
   )
 }

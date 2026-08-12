@@ -1,6 +1,7 @@
 // src/components/Contact.tsx
 
 import { contactEmail, socials } from '../constants'
+import { Kicker, Reveal, SplitReveal } from './Reveal'
 
 export default function Contact() {
   return (
@@ -14,24 +15,36 @@ export default function Contact() {
       textAlign: 'center',
     }}>
 
-      <span style={{
-        fontFamily: 'var(--font-body)',
-        fontSize: 'var(--text-sm)',
-        color: 'var(--dim)',
+      <Reveal>
+      <div style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: 'var(--space-sm)',
       }}>
-        still reading?
-      </span>
+        <Kicker>04 — reach out</Kicker>
 
-      <h2 style={{
-        fontFamily: 'var(--font-main)',
-        fontSize: 'var(--text-lg)',
-        fontWeight: '700',
-        letterSpacing: '-0.05em',
-        color: 'var(--text)',
-      }}>
-        let's figure something out together.
-      </h2>
+        <span style={{
+          fontFamily: 'var(--font-body)',
+          fontSize: 'var(--text-sm)',
+          color: 'var(--dim)',
+        }}>
+          still reading?
+        </span>
 
+        <h2 style={{
+          fontFamily: 'var(--font-main)',
+          fontSize: 'var(--text-lg)',
+          fontWeight: '700',
+          letterSpacing: '-0.05em',
+          color: 'var(--text)',
+        }}>
+          <SplitReveal text="let's figure something out together." />
+        </h2>
+      </div>
+      </Reveal>
+
+      <Reveal delay={120}>
       <p style={{
         fontFamily: 'var(--font-body)',
         fontSize: 'var(--text-md)',
@@ -41,7 +54,9 @@ export default function Contact() {
       }}>
         I'm always open to discussing new opportunities, collaborations, and ambitious projects. anything.
       </p>
+      </Reveal>
 
+      <Reveal delay={200}>
       <div style={{
         display: 'flex',
         gap: 'var(--space-lg)',
@@ -61,7 +76,9 @@ export default function Contact() {
           </a>
         ))}
       </div>
+      </Reveal>
 
+      <Reveal delay={260}>
       <a
         href={`mailto:${contactEmail}`}
         style={{
@@ -74,6 +91,7 @@ export default function Contact() {
       >
         contact me →
       </a>
+      </Reveal>
 
     </section>
   )

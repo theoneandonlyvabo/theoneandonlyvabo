@@ -1,6 +1,7 @@
 // src/components/Skills.tsx
 
 import { primarySkillRows, operateIcons, relatedSkillIcons } from '../constants'
+import { Kicker, Reveal, SplitReveal } from './Reveal'
 
 const cardStyle: React.CSSProperties = {
   width: '110px',
@@ -31,15 +32,26 @@ export default function Skills() {
       gap: 'var(--space-xl)',
     }}>
 
-      <h2 style={{
-        fontFamily: 'var(--font-main)',
-        fontSize: 'var(--text-lg)',
-        fontWeight: '700',
-        letterSpacing: '-0.05em',
-        color: 'var(--text)',
+      <Reveal>
+      <div style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        gap: 'var(--space-sm)',
+        textAlign: 'center',
       }}>
-        things i'm good at
-      </h2>
+        <Kicker>03 — toolkit</Kicker>
+        <h2 style={{
+          fontFamily: 'var(--font-main)',
+          fontSize: 'var(--text-lg)',
+          fontWeight: '700',
+          letterSpacing: '-0.05em',
+          color: 'var(--text)',
+        }}>
+          <SplitReveal text="things i'm good at" />
+        </h2>
+      </div>
+      </Reveal>
 
       <div style={{
         display: 'flex',
@@ -49,7 +61,8 @@ export default function Skills() {
       }}>
         
         {primarySkillRows.map((row, ri) => (
-          <div key={ri} style={{
+          <Reveal key={ri} delay={ri * 120}>
+          <div style={{
             display: 'flex',
             gap: 'var(--space-md)',
             alignItems: 'center',
@@ -57,15 +70,17 @@ export default function Skills() {
             justifyContent: 'center',
           }}>
             {row.map(src => (
-              <div key={src} style={cardStyle}>
+              <div key={src} className="skill-card" style={cardStyle}>
                 <img src={src} alt={iconName(src)} title={iconName(src)} style={{ height: '52px', width: 'auto' }} />
               </div>
             ))}
           </div>
+          </Reveal>
         ))}
         
       </div>
 
+      <Reveal delay={160}>
       <div style={{
         display: 'flex',
         alignItems: 'center',
@@ -85,7 +100,9 @@ export default function Skills() {
           <img key={src} src={src} alt={iconName(src)} title={iconName(src)} style={{ height: '25px', width: 'auto' }} />
         ))}
       </div>
+      </Reveal>
 
+      <Reveal delay={200}>
       <div style={{
         display: 'flex',
         flexDirection: 'column',
@@ -110,12 +127,13 @@ export default function Skills() {
           justifyContent: 'center',
         }}>
           {relatedSkillIcons.map(src => (
-            <div key={src} style={cardStyle}>
+            <div key={src} className="skill-card" style={cardStyle}>
               <img src={src} alt={iconName(src)} title={iconName(src)} style={{ height: '52px', width: 'auto' }} />
             </div>
           ))}
         </div>
       </div>
+      </Reveal>
 
     </section>
   )

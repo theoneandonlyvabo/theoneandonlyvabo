@@ -3,7 +3,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import useEmblaCarousel from 'embla-carousel-react'
 import type { EmblaCarouselType } from 'embla-carousel'
-import { projects } from '../constants'
+import { projects, projectsHeading, projectsTagline } from '../constants'
+import { Kicker, Reveal, SplitReveal } from './Reveal'
 
 type Project = typeof projects[0]
 
@@ -84,6 +85,7 @@ const styles = {
     objectFit: 'cover',
     display: 'block',
     pointerEvents: 'none',
+    transition: 'transform 0.6s var(--ease-out)',
   },
   content: {
     padding: 'var(--space-lg)',
@@ -292,7 +294,14 @@ function Card({ project }: { project: Project }) {
         onMouseLeave={() => { setImgHover(false); setGhHover(false) }}
       >
         {c.type === 'image' && (
-          <img src={c.src} alt={project.title} style={styles.media} />
+          <img
+            src={c.src}
+            alt={project.title}
+            style={{
+              ...styles.media,
+              transform: imgHover ? 'scale(1.04)' : 'scale(1)',
+            }}
+          />
         )}
         <div
           style={{
@@ -475,6 +484,38 @@ export default function Projects() {
 
   return (
     <section id="projects" style={styles.section}>
+      <Reveal>
+        <div style={{
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          gap: 'var(--space-sm)',
+          textAlign: 'center',
+          maxWidth: '620px',
+          padding: '0 var(--space-md)',
+          marginBottom: 'var(--space-lg)',
+        }}>
+          <Kicker>02 — selected work</Kicker>
+          <h2 style={{
+            fontFamily: 'var(--font-main)',
+            fontSize: 'var(--text-lg)',
+            fontWeight: '700',
+            letterSpacing: '-0.05em',
+            color: 'var(--text)',
+          }}>
+            <SplitReveal text={projectsHeading} />
+          </h2>
+          <p style={{
+            fontFamily: 'var(--font-body)',
+            fontSize: 'var(--text-md)',
+            color: 'var(--text)',
+            lineHeight: '1.7',
+          }}>
+            {projectsTagline}
+          </p>
+        </div>
+      </Reveal>
+
       <div ref={emblaRef} style={styles.viewport}>
         <div style={styles.container}>
           {projects.map((project) => (

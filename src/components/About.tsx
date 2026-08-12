@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { aboutText } from '../constants'
+import { Kicker, Reveal, SplitReveal } from './Reveal'
 
 const firstLetter = aboutText.charAt(0)
 const restOfText = aboutText.slice(1)
@@ -73,17 +74,21 @@ export default function About() {
             alignItems: 'center',
         }}>
 
+            <Kicker>01 — about</Kicker>
+
             <h2 style={{
                 fontFamily: 'var(--font-main)',
                 fontSize: 'var(--text-lg)',
                 fontWeight: '700',
                 letterSpacing: '-0.05em',
                 color: 'var(--text)',
+                marginTop: 'var(--space-sm)',
                 marginBottom: 'var(--space-xl)',
             }}>
-                who is airel adrivano, really?
+                <SplitReveal text="who is airel adrivano, really?" />
             </h2>
 
+            <Reveal>
             <p style={{
                 fontFamily: 'var(--font-body)',
                 fontSize: 'var(--text-md)',
@@ -100,12 +105,15 @@ export default function About() {
                     lineHeight: '0.78',
                     float: 'left',
                     paddingRight: '10px',
+                    color: 'var(--accent)',
                 }}>
                     {firstLetter}
                 </span>
                 {restOfText}
             </p>
+            </Reveal>
 
+            <Reveal delay={120}>
             <div style={{
                 display: 'flex',
                 alignItems: 'center',
@@ -129,6 +137,7 @@ export default function About() {
                     +1
                 </p>
             </div>
+            </Reveal>
 
         </section>
     )

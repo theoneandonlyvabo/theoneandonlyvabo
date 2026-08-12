@@ -17,11 +17,13 @@
   --font-main: 'Inter', sans-serif;
   --font-body: 'Krub', sans-serif;
 
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
   /* Font Size */
   --text-sm: clamp(13px, 1.6vw, 14px);
   --text-md: clamp(16px, 2.4vw, 18px);
   --text-lg: clamp(24px, 4.5vw, 32px);
-  --text-xl: clamp(36px, 9vw, 80px);
+  --text-xl: clamp(44px, 10vw, 96px);
 
   /* Padding */
   --space-sm: clamp(12px, 2vw, 14px);
@@ -55,6 +57,79 @@ html {
 
 html.theming, html.theming * {
   transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease !important;
+}
+
+/* ─── Grain texture ─── */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9990;
+  pointer-events: none;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 180px 180px;
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ─── Scroll reveals ─── */
+.reveal {
+  opacity: 0;
+  transform: perspective(900px) rotateX(7deg) translateY(30px);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+}
+
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ─── Split heading reveal ─── */
+.split-line {
+  display: block;
+  overflow: hidden;
+  padding: 0.12em 0;
+}
+
+.split-word {
+  display: inline-block;
+  transform: translateY(115%);
+  transition: transform 0.9s var(--ease-out);
+}
+
+.split-line.is-in .split-word {
+  transform: none;
+}
+
+/* ─── Hero entrance ─── */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(34px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-rise {
+  animation: rise 1s var(--ease-out) both;
+}
+
+/* ─── Skill cards ─── */
+.skill-card {
+  transition: transform 0.35s var(--ease-out), border-color 0.35s var(--ease-out), box-shadow 0.35s var(--ease-out);
+}
+
+.skill-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.09);
 }
 
 body {
