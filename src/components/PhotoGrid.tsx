@@ -17,9 +17,9 @@ export default function PhotoGrid() {
               flex: 1,
               aspectRatio: '1/1',
               objectFit: 'cover',
-              borderRadius: '16px',
+              borderRadius: '12px',
               minWidth: 0,
-              border: '1px solid var(--glass-border)',
+              border: '1px solid var(--glass-border-soft)',
             }} />
           ) : (
             <div
@@ -28,7 +28,7 @@ export default function PhotoGrid() {
               style={{
                   flex: 1,
                   aspectRatio: '1/1',
-                  borderRadius: '16px',
+                  borderRadius: '12px',
                   minWidth: 0,
               }}
             />

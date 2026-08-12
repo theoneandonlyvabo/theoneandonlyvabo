@@ -11,7 +11,7 @@ export default function Footer() {
     }}>
       <Reveal>
       <div className="glass" style={{
-        borderRadius: '24px',
+        borderRadius: '14px',
         padding: 'var(--space-xl)',
         minHeight: '300px',
         display: 'flex',

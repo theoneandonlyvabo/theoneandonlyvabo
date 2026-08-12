@@ -26,57 +26,54 @@ export default function Navbar() {
   return (
     <nav style={{
       position: 'fixed',
-      top: '16px',
+      top: 0,
       left: 0,
       right: 0,
       zIndex: 100,
+      background: 'var(--glass-bg)',
+      borderBottom: '1px solid var(--glass-border-soft)',
+      backdropFilter: 'blur(20px)',
+      WebkitBackdropFilter: 'blur(20px)',
       display: 'flex',
+      alignItems: 'center',
       justifyContent: 'center',
-      padding: '0 var(--space-md)',
-      pointerEvents: 'none',
+      gap: 'var(--space-lg)',
+      padding: '14px var(--space-lg)',
+      fontFamily: 'var(--font-body)',
+      fontSize: 'var(--text-sm)',
+      flexWrap: 'wrap',
     }}>
-      <div className="glass-strong" style={{
-        pointerEvents: 'auto',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        gap: 'var(--space-lg)',
-        padding: '10px var(--space-lg)',
-        borderRadius: '999px',
-        fontFamily: 'var(--font-body)',
-        fontSize: 'var(--text-sm)',
-        position: 'relative',
-        maxWidth: '100%',
-        flexWrap: 'wrap',
-      }}>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-        <a href="https://skalarsolutions.com" target="_blank">Skalar Solutions</a>
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+      <a href="https://skalarsolutions.com" target="_blank">Skalar Solutions</a>
 
-        <button
-          onClick={() => {
-            toggleTheme()
-            setDark(!dark)
-          }}
-          aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
-          style={{
-            width: '32px',
-            height: '32px',
-            borderRadius: '50%',
-            border: '1px solid var(--glass-border)',
-            background: 'var(--glass-bg)',
-            color: 'var(--text)',
-            cursor: 'pointer',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-          }}
-        >
-          {dark ? <SunIcon /> : <MoonIcon />}
-        </button>
-      </div>
+      <button
+        onClick={() => {
+          toggleTheme()
+          setDark(!dark)
+        }}
+        aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+        style={{
+          position: 'absolute',
+          right: 'var(--space-lg)',
+          top: '50%',
+          transform: 'translateY(-50%)',
+          width: '32px',
+          height: '32px',
+          borderRadius: '8px',
+          border: '1px solid var(--glass-border-soft)',
+          background: 'var(--glass-bg)',
+          color: 'var(--text)',
+          cursor: 'pointer',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+        }}
+      >
+        {dark ? <SunIcon /> : <MoonIcon />}
+      </button>
     </nav>
   )
 }

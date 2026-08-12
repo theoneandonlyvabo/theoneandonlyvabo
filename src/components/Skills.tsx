@@ -11,9 +11,9 @@ const cardStyle: React.CSSProperties = {
   justifyContent: 'center',
   background: 'var(--glass-bg)',
   border: '1px solid var(--glass-border-soft)',
-  borderRadius: '18px',
-  backdropFilter: 'blur(18px) saturate(160%)',
-  WebkitBackdropFilter: 'blur(18px) saturate(160%)',
+  borderRadius: '14px',
+  backdropFilter: 'blur(20px)',
+  WebkitBackdropFilter: 'blur(20px)',
   boxShadow: 'var(--glass-shadow)',
 }
 

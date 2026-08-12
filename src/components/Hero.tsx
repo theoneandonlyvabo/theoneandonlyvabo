@@ -32,7 +32,7 @@ export default function Hero() {
                 alignItems: 'center',
                 gap: 'var(--space-md)',
                 padding: 'calc(var(--space-md) + 6px) var(--space-lg)',
-                borderRadius: '20px',
+                borderRadius: '14px',
             }}>
             <img
                 src={heroProfile}

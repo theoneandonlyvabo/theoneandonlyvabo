@@ -75,7 +75,7 @@ export default function About() {
         }}>
 
             <div className="glass" style={{
-                borderRadius: '24px',
+                borderRadius: '14px',
                 padding: 'var(--space-xl) var(--space-lg)',
                 display: 'flex',
                 flexDirection: 'column',

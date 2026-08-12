@@ -43,7 +43,7 @@ export default function LogoStrip() {
                 style={{
                     overflow: 'hidden',
                     width: '100%',
-                    borderRadius: '18px',
+                    borderRadius: '14px',
                     padding: 'var(--space-md) 0',
                 }}
                 onMouseEnter={() => { isHovered.current = true }}
