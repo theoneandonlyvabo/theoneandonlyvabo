@@ -46,7 +46,7 @@ export default function Footer() {
           fontSize: 'var(--text-sm)',
           fontWeight: 600,
           letterSpacing: '0.12em',
-          color: 'var(--accent)',
+          color: 'var(--text)',
         }}>
           {footerHashtag}
         </span>

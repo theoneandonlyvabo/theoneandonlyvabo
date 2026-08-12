@@ -105,7 +105,6 @@ export default function About() {
                     lineHeight: '0.78',
                     float: 'left',
                     paddingRight: '10px',
-                    color: 'var(--accent)',
                 }}>
                     {firstLetter}
                 </span>

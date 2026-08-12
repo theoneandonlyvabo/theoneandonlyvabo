@@ -35,7 +35,7 @@ export function Kicker({ children }: { children: ReactNode }) {
       fontWeight: 600,
       letterSpacing: '0.24em',
       textTransform: 'uppercase',
-      color: 'var(--accent)',
+      color: 'var(--text)',
     }}>
       {children}
     </span>
