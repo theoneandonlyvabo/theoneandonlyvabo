@@ -34,17 +34,21 @@ export default function LogoStrip() {
     }, [])
 
     return (
-        <div
-            style={{
-                overflow: 'hidden',
-                width: '100%',
-                padding: 'var(--space-lg) 0',
-                borderTop: '1px solid var(--line)',
-                borderBottom: '1px solid var(--line)',
-            }}
-            onMouseEnter={() => { isHovered.current = true }}
-            onMouseLeave={() => { isHovered.current = false }}
-        >
+        <div style={{
+            width: '100%',
+            padding: 'var(--space-sm) var(--space-md)',
+        }}>
+            <div
+                className="glass"
+                style={{
+                    overflow: 'hidden',
+                    width: '100%',
+                    borderRadius: '18px',
+                    padding: 'var(--space-md) 0',
+                }}
+                onMouseEnter={() => { isHovered.current = true }}
+                onMouseLeave={() => { isHovered.current = false }}
+            >
             <div
                 ref={trackRef}
                 style={{
@@ -66,6 +70,7 @@ export default function LogoStrip() {
                         {logo.name}
                     </span>
                 ))}
+                </div>
             </div>
         </div>
     )

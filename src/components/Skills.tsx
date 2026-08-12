@@ -9,9 +9,12 @@ const cardStyle: React.CSSProperties = {
   display: 'flex',
   alignItems: 'center',
   justifyContent: 'center',
-  background: 'var(--bg)',
-  border: '1px solid var(--line)',
-  borderRadius: '10px',
+  background: 'var(--glass-bg)',
+  border: '1px solid var(--glass-border-soft)',
+  borderRadius: '18px',
+  backdropFilter: 'blur(18px) saturate(160%)',
+  WebkitBackdropFilter: 'blur(18px) saturate(160%)',
+  boxShadow: 'var(--glass-shadow)',
 }
 
 const iconName = (src: string) => {
@@ -24,7 +27,6 @@ export default function Skills() {
   return (
 
     <section id="skills" style={{
-      borderTop: '1px solid var(--line)',
       padding: 'var(--space-xl) var(--space-md)',
       display: 'flex',
       flexDirection: 'column',

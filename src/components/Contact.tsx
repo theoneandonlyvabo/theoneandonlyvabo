@@ -6,7 +6,6 @@ import { Kicker, Reveal, SplitReveal } from './Reveal'
 export default function Contact() {
   return (
     <section id="contact" style={{
-      borderTop: '1px solid var(--line)',
       padding: 'var(--space-xl) var(--space-md)',
       display: 'flex',
       flexDirection: 'column',

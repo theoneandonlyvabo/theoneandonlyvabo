@@ -27,32 +27,37 @@ export default function Hero() {
             className="hero-rise"
             style={{ animationDelay: '0.1s', display: 'flex', alignItems: 'center', gap: 'var(--space-sm)', marginTop: 'var(--space-xl)' }}
         >
-            
-        <img
-            src={heroProfile}
-            alt={heroName}
-            style={{
-                marginTop: 'var(--space-xl)',
-                width: '70px',
-                height: '70px',
-                borderRadius: '5px',
-                objectFit: 'cover',
-            }}
-        />
+            <div className="glass-strong" style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 'var(--space-md)',
+                padding: 'calc(var(--space-md) + 6px) var(--space-lg)',
+                borderRadius: '20px',
+            }}>
+            <img
+                src={heroProfile}
+                alt={heroName}
+                style={{
+                    width: '72px',
+                    height: '72px',
+                    borderRadius: '14px',
+                    objectFit: 'cover',
+                }}
+            />
 
-        <h1 style={{
-            marginTop: 'var(--space-xl)',
-            fontFamily: 'var(--font-main)',
-            fontSize: 'var(--text-xl)',
-            fontWeight: '700',
-            letterSpacing: '-0.05em',
-            color: 'var(--text)',
-        }}>
-            {heroName}
-        </h1>
-
+            <h1 style={{
+                fontFamily: 'var(--font-main)',
+                fontSize: 'var(--text-xl)',
+                fontWeight: '700',
+                letterSpacing: '-0.05em',
+                color: 'var(--text)',
+            }}>
+                {heroName}
+            </h1>
+            </div>
         </div>
 
+        <div className="hero-rise" style={{ animationDelay: '0.25s' }}>
         <p
             key={heroWords[index]}
             style={{
@@ -64,6 +69,7 @@ export default function Hero() {
         >
             {heroWords[index]}
         </p>
+        </div>
 
         <p
             className="hero-rise"

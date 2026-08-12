@@ -17,17 +17,18 @@ export default function PhotoGrid() {
               flex: 1,
               aspectRatio: '1/1',
               objectFit: 'cover',
-              borderRadius: '10px',
+              borderRadius: '16px',
               minWidth: 0,
+              border: '1px solid var(--glass-border)',
             }} />
           ) : (
             <div
               key={i}
+              className="glass"
               style={{
                   flex: 1,
                   aspectRatio: '1/1',
-                  background: 'var(--dim)',
-                  borderRadius: '10px',
+                  borderRadius: '16px',
                   minWidth: 0,
               }}
             />

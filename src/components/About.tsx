@@ -74,6 +74,16 @@ export default function About() {
             alignItems: 'center',
         }}>
 
+            <div className="glass" style={{
+                borderRadius: '24px',
+                padding: 'var(--space-xl) var(--space-lg)',
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                maxWidth: '780px',
+                width: '100%',
+            }}>
+
             <Kicker>01 — about</Kicker>
 
             <h2 style={{
@@ -137,6 +147,8 @@ export default function About() {
                 </p>
             </div>
             </Reveal>
+
+            </div>
 
         </section>
     )
