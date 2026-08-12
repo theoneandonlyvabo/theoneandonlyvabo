@@ -8,7 +8,6 @@ import { projects } from '../constants'
 type Project = typeof projects[0]
 
 const TWEEN_FACTOR_BASE = 0.7
-const MEDIA_BLUR_MAX = 0
 const SLIDE_SPACING = 'var(--space-md)'
 const CARD_WIDTH = 'min(460px, 88vw)'
 
@@ -293,7 +292,7 @@ function Card({ project }: { project: Project }) {
         onMouseLeave={() => { setImgHover(false); setGhHover(false) }}
       >
         {c.type === 'image' && (
-          <img src={c.src} alt={project.title} style={styles.media} data-tween="media" />
+          <img src={c.src} alt={project.title} style={styles.media} />
         )}
         <div
           style={{
@@ -347,7 +346,6 @@ export default function Projects() {
   const [selectedIndex, setSelectedIndex] = useState(0)
   const tweenFactor = useRef(0)
   const tweenNodes = useRef<HTMLElement[]>([])
-  const tweenMedia = useRef<HTMLElement[]>([])
   const [pillWidths, setPillWidths] = useState<number[]>([])
   const measureRefs = useRef<(HTMLSpanElement | null)[]>([])
 
@@ -361,9 +359,6 @@ export default function Projects() {
   const setTweenNodes = useCallback((api: EmblaCarouselType) => {
     tweenNodes.current = api.slideNodes().map(
       (slideNode) => slideNode.querySelector('[data-tween="scale"]') as HTMLElement
-    )
-    tweenMedia.current = api.slideNodes().map(
-      (slideNode) => slideNode.querySelector('[data-tween="media"]') as HTMLElement
     )
   }, [])
 
@@ -447,9 +442,6 @@ export default function Projects() {
       // edges overlap them on top, instead of being clipped underneath.
       node.style.zIndex = String(Math.round(t * 100))
       node.style.opacity = String(0.6 + t * 0.4)
-
-      const mediaNode = tweenMedia.current[slideIndex]
-      if (mediaNode) mediaNode.style.filter = `blur(${(1 - t) * MEDIA_BLUR_MAX}px)`
     })
   }, [])
 

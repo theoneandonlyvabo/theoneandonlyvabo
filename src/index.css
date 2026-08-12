@@ -34,7 +34,7 @@ body {
   background-color: var(--bg);
   color: var(--text);
   font-family: var(--font-main);
-  letter-spacing: var(--tracking-tight);
+  letter-spacing: -0.01em;
   font-weight: 500;
   -webkit-font-smoothing: antialiased;
 }
@@ -62,31 +62,4 @@ a:hover {
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.marquee-track {
-  animation: marquee var(--marquee-speed, 20s) linear infinite;
-}
-
-.marquee-wrapper:hover .marquee-track {
-  --marquee-speed: 60s;
-}
-
-/* ─── Project Vertical Slider ─── */
-@keyframes slideVertical {
-  from { transform: translateY(0); }
-  to { transform: translateY(-50%); }
-}
-
-.vertical-slider {
-  animation: slideVertical 8s linear infinite;
-}
-
-.vertical-slider:hover {
-  animation-play-state: paused;
 }
