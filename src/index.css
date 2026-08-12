@@ -17,16 +17,16 @@
   --font-body: 'Krub', sans-serif;
 
   /* Font Size */
-  --text-sm: 14px;
-  --text-md: 18px;
-  --text-lg: 32px;
-  --text-xl: 80px;
+  --text-sm: clamp(13px, 1.6vw, 14px);
+  --text-md: clamp(16px, 2.4vw, 18px);
+  --text-lg: clamp(24px, 4.5vw, 32px);
+  --text-xl: clamp(36px, 9vw, 80px);
 
   /* Padding */
-  --space-sm: 14px;
-  --space-md: 18px;
-  --space-lg: 32px;
-  --space-xl: 80px;
+  --space-sm: clamp(12px, 2vw, 14px);
+  --space-md: clamp(14px, 2.6vw, 18px);
+  --space-lg: clamp(24px, 4.5vw, 32px);
+  --space-xl: clamp(48px, 9vw, 80px);
 
 }
 
@@ -61,5 +61,23 @@ a:hover {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@media (max-width: 640px) {
+  .nav-links {
+    gap: 14px;
+    row-gap: 8px;
+    font-size: 13px;
+    padding: 12px 0;
+    flex-wrap: wrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

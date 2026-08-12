@@ -2,7 +2,7 @@
 
 export default function Navbar() {
   return (
-    <nav style={{
+    <nav className="nav-links" style={{
       position: 'fixed',
       top: 0,
       left: 0,

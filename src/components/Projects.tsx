@@ -11,7 +11,7 @@ const TWEEN_FACTOR_BASE = 0.7
 const SLIDE_SPACING = 'var(--space-md)'
 const CARD_WIDTH = 'min(460px, 88vw)'
 
-const DOT_SIZE = 8
+const DOT_SIZE = 12
 const PILL_HEIGHT = 28
 // Shared px/ms rate so the pill's width and height grow at the same visual
 // speed instead of both using one duration for two very different distances
