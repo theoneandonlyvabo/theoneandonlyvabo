@@ -24,7 +24,7 @@ Backend systems & product architecture. Co-founder & Tech Lead @ **Skalar Soluti
 
 <br>
 
-<img src="https://skillicons.dev/icons?i=nextjs,react,vite,hono,nestjs" />
+<img src="https://skillicons.dev/icons?i=nextjs,react,vite,expressjs,nestjs" />
 <img src="https://skillicons.dev/icons?i=nodejs,js,ts,go,python" />
 <img src="https://skillicons.dev/icons?i=postgres,mysql,sqlite,redis,docker,cloudflare,linux" />
 
