@@ -4,9 +4,9 @@
 
 **`theoneandonlyvabo`**
 
-Backend systems & product architecture. Co-founder & Tech Lead @ **Skalar Solutions**
+Product Management & Full-stack Webdev. Co-founder & Tech Lead @ **Skalar Solutions**
 
-*Off-clock: dev tools, a Go TUI, and a solo 2D RPG in plain Java.*
+*Latest: Bisablanja.com - React + Vite (+ Capacitor), Hono + Workers, D1 SQLite, Fireauth.*
 
 </div>
 
